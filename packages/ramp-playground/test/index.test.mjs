@@ -5,9 +5,15 @@ import { RampApiError, generate } from "../src/index.mjs";
 
 test("generate sends the expected request", async () => {
 	const payload = {
+		template: "common:portrait",
+		seed: 123456789,
 		shader: "moire",
-		colors: ["#000000"],
-		effects: [],
+		colors: ["#0f172a", "#38bdf8", "#f8fafc"],
+		contrast: 0.5,
+		count: 64,
+		falloff: 8,
+		rotation: 45,
+		effects: [{ type: "glass", intensity: 0.75 }],
 	};
 
 	const response = await generate(payload, {

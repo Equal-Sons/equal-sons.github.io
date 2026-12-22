@@ -22,9 +22,15 @@ then import it:
 import { generate } from "@equal-sons/ramp-playground";
 
 const response = await generate({
+	template: "common:portrait",
+	seed: 123456789,
 	shader: "moire",
-	colors: ["#000000"],
-	effects: [],
+	colors: ["#0f172a", "#38bdf8", "#f8fafc"],
+	contrast: 0.5,
+	count: 64,
+	falloff: 8,
+	rotation: 45,
+	effects: [{ type: "glass" }],
 });
 
 const result = await response.json();
@@ -33,3 +39,7 @@ const result = await response.json();
 `generate` returns the raw Fetch API `Response`, so JSON, text, blobs, and other
 response formats remain available. It reads the API key from `RAMP_API_KEY` by
 default; pass `{ apiKey: "..." }` as the second argument to override it.
+
+The package includes TypeScript declarations for the current generation fields.
+Payloads and effect objects remain extensible so newly released Ramp options can
+still be passed through without waiting for a package update.

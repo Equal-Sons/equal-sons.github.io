@@ -17,7 +17,7 @@ export class RampApiError extends Error {
  * The raw Response is returned so callers can choose whether to read JSON, text,
  * or binary data.
  *
- * @param {Record<string, unknown>} payload
+ * @param {import("./index.d.ts").GeneratePayload} payload
  * @param {{
  *   apiKey?: string,
  *   baseUrl?: string,
