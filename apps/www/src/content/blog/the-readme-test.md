@@ -11,26 +11,26 @@ tags:
   - Documentation
   - Developer Experience
   - Experiments
-draft: false
+draft: true
 ---
 
-I’ve been moving more of my operational work like strategy, marketing, product, and legal closer to my code within a monorepo. Doing so helps colocate information relevant for cross-cutting tasks. But it also creates a context problem: how does an agent know where to find the relevant implementation without explicitly being directly pointed to material and artifacts? I created one small experiment to test a possible solution to answer the question: Can a well-organized documentation tree help an agent orient itself before it begins searching?
+I’ve been moving more of my operational work (think strategy, marketing, product, and legal) closer to my code within a monorepo. Doing so helps colocate information relevant for cross-cutting tasks. But it also creates a context problem: how does an agent know where to find the relevant implementation without explicitly being pointed to material and artifacts? I created one small experiment to explore the question: Can a well-organized documentation tree help an agent orient itself before it begins searching?
 
-## Prefix
+## Introduction
 
-If you've worked with me in the past you would know that I'm a big fan of monorepos. My admiration started well before AI had taken a foothold over the industry and our workflows. For my little brain it solved a big problem that we now see agents also working against: context. Monorepos are great at exposing context, especially for non-trivial systems. It's a clear, full-access picture to an entire system. This solution however comes with another issue we see: agents fighting against too much context. Overexposure to context can lead to poorer output quality and for humans it can leave them lost in an ocean of directories and files.
+If you've worked with me in the past you would know that I'm a big fan of monorepos. My admiration started well before AI had taken a foothold over the industry and our workflows. For me it solved a big problem that we now see agents also working against: context. Monorepos are great at exposing context, especially for non-trivial systems. It's a clearer picture to an entire system. Monorepos, however, come with another issue: too much context. For agents the overexposure to can lead to poorer output quality and for humans it can leave them lost in an ocean of directories and files.
 
-To solve this problem, people use maps in the form of documentation, like READMEs, to guide developers to their relevant destination. This raised a practical question for me: **Can small, contextual README files help an agent understand a large repository well enough to work more efficiently and accurately?** If it works for people, would it work for an agent?
+To solve against this, people use maps in the form of documentation, like READMEs, to guide developers to relevant destinations. This raised a practical question for me: **Can small, contextual README files help an agent understand a large repository to work more efficiently and accurately?** If it works for people, would it work for an agent?
 
-I tested that idea using two coding agents and one mid-sized production monorepo (seven microservices with seven shared packages) that also included a heavy documentation directory where company operations were centrally located. Think: marketing, branding, operations, legal, product development workflows, SOPs, and other related artifacts. I tested each agent against the same analysis task under two conditions.
+I tested that idea using two coding agents on one mid-sized production monorepo (seven microservices with seven shared packages) that also included a heavy documentation directory where company documents were centrally located. These documents include marketing, branding, operations, legal, product development workflows, SOPs, and other related artifacts. I tested each agent against the same analysis task under two conditions.
 
-## More about our READMEs
+## Our contextual READMEs
 
 When I say "a contextual README," I practically mean a short entry point placed at each directory across the repository.
 
 For example, a README at the root of a documentation directory might state that it contains engineering or design directories, link to the repository's documentation rules, and identify which subdirectories contain architecture decisions, operational procedures, or domain context. It does not reiterate the content held within the documents. Its primary job is to help the reader and agent choose the next directory path to open.
 
-For example:
+As an example:
 
 ```md
 # ACME Knowledge Base
@@ -42,7 +42,6 @@ This directory holds ACME's product, engineering, design, and business documenta
 - `agents/` holds legacy project-specific agent docs. Do not add skill definitions or skill-specific support files there; colocate those under `.agents/skills/<skill>/`.
 - `development/` holds cross-system engineering docs, ADRs, PRDs, and system overviews.
 - `design/` holds design-system and visual-exploration work.
-- `deskos/` holds future-facing product exploration for DeskOS.
 - `legal/` holds contracts, terms, and related operating documents.
 - `marketing/` holds brand and The Buzz marketing documentation.
 - [[__internal/README|__internal/README.md]] defines the repo-wide documentation placement rules.
@@ -64,13 +63,13 @@ In this case a useful README answers questions like:
 - Where new information belongs
 - Which neighboring documents provide deeper context
 
-When I built this system, I leaned on ordinary file-directory basics and treated the documentation as a tree. Branch-level documents explain where things are and how the branches relate. Leaf-level documents contain the substance: a decision, a procedure, a specification, or a piece of domain knowledge.
+When I built this system, I leaned on file-directory basics and treated the documentation as a tree. Branch-level documents explain where things are and how each branch relates to another. Leaf-level documents contain the substance: a decision, a procedure, a specification, or a piece of domain knowledge.
 
-I tried to follow a simple principle: put information in the lowest directory where it remains true, then link to deeper material instead of repeating it.
+I tried to follow a simple principle: put information in the lowest directory where it remains true, then link to deeper material instead of repeating it. That keeps knowledge close to the work it describes (colocation), avoids duplication, separates concerns, and gives each document a narrow reason to change.
 
-That keeps knowledge close to the work it describes, avoids duplication, separates concerns, and gives each document a narrow reason to change. A directory README exposes a small, relevant interface pointing to deeper, more specialized material at the leaves.
+Now organization-level goals have a clearer picture into application-level implementation.
 
-That tree made it natural to bring organization-level goals and operational projects into the same monorepo as application-level implementation. A marketing, legal, or product task often needs to reach into code. Conversely, a code change may need to respect a product decision, a brand rule, or an operational commitment. The directory hierarchy gives those layers a shared address without turning every document into one giant instruction file.
+A marketing or legal task can have a more informed. Conversely, a code change may need to respect a product decision, a brand rule, or an operational commitment. The directory hierarchy gives those layers a shared address without turning every document into one giant instruction file.
 
 My repository also separates different kinds of guidance. README files explain structure and navigation. Agent instruction files define operational rules. Context files define vocabulary and domain meaning. Decision records preserve why an architectural choice was made.
 
