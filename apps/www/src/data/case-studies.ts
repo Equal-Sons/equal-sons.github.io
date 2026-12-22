@@ -4,7 +4,12 @@ import coffitivityFinancesImage from "../assets/images/work/coffitivity-finances
 import coffitivityNewCafesImage from "../assets/images/work/coffitivity-new-cafes.png?responsive";
 import coffitivityNewImage from "../assets/images/work/coffitivity-new.png?responsive";
 import coffitivityOldImage from "../assets/images/work/coffitivity-old.png?responsive";
+import colorhouseAboutImage from "../assets/images/work/colorhouse-about.png?responsive";
+import colorhouseCollectionImage from "../assets/images/work/colorhouse-collection.png?responsive";
+import colorhouseProductImage from "../assets/images/work/colorhouse-product.png?responsive";
+import colorhouseImage from "../assets/images/work/colorhouse.png?responsive";
 import hicPortalImage from "../assets/images/work/hicportal.png?responsive";
+import lovableToShopifyImage from "../assets/images/work/lovable-to-shopify.png?responsive";
 import painless1099AccountImage from "../assets/images/work/painless1099-account.png?responsive";
 import painless1099Image from "../assets/images/work/painless1099.png?responsive";
 import roundlyxImage from "../assets/images/work/roundlyx.png?responsive";
@@ -36,6 +41,32 @@ export interface ICaseStudy {
 
 export const caseStudies: ICaseStudy[] = [
 	// BUILD PILLAR CASE STUDIES
+	{
+		id: 9,
+		slug: "colorhouse-ai-prototype-to-shopify",
+		title: "From AI Prototype to a Storefront Built to Grow",
+		client: "Colorhouse",
+		pillar: "build",
+		serviceTags: ["web-development"],
+		shortDescription:
+			"A founder used Lovable to prove a new line of business. We took her concept and rebuilt it on Shopify in three weeks — keeping the vision intact and giving her a foundation to grow on.",
+		challenge:
+			"Dawn Crothers had a vision for a new line of business. Clients of Something Vintage Rentals kept asking where they could buy the bold linens they'd fallen for at weddings and events, and Colorhouse would be the answer: maximalist home decor for everyday living. Before making a bigger investment, she wanted to test the idea. So she built the first storefront herself with Lovable, an AI app builder, and connected it to Shopify for checkout. It did its job. She proved her thesis, and she had a brand with real personality to show for it. She had also taken the tool as far as she could. Categories, menus, and page copy lived in code, the site sat apart from the Shopify store behind it, and product details were buried in descriptions. It's a moment we're seeing more often: AI tools help founders prove an idea quickly, and then the business needs something sturdier. Dawn knew it was time to move to a system she could grow from.",
+		solution:
+			"That's where we came in. Dawn's prototype had already answered the hardest questions about what Colorhouse should look and feel like, so we treated it as the blueprint. We rebuilt it page by page as a custom Shopify theme on top of Horizon, Shopify's own reference theme, then added what the prototype lacked, including search, product filters, and express checkout. We chose Horizon because Dawn wanted to keep creating pages herself. Her signature details (striped dividers, scalloped buttons, two-tone headlines) became reusable blocks her team can place from Shopify's visual editor, all drawing from a single brand color palette. Then we gave the catalog the same attention. We moved size, fabric, care, and condition into their own fields across 182 active products, corrected 40 misconfigured products, and set up 13 collections that sort products automatically. We also wrote a step-by-step site manual so the team can add products, build collections, and update pages on their own.",
+		results:
+			"Colorhouse went from our first commit to live on its own domain in three weeks. The look Dawn created carried over, and the storefront, catalog, and checkout now run together on Shopify. The foundation is already being put to use: seven weeks after launch, the catalog had doubled from 182 products to more than 360, with new shop-by-color collections, dinnerware, and gift cards. Dawn's prototype proved the idea was worth building. Now she has a store that can grow with it.",
+		images: {
+			hero: lovableToShopifyImage,
+			gallery: [
+				colorhouseImage,
+				colorhouseCollectionImage,
+				colorhouseProductImage,
+				colorhouseAboutImage,
+			],
+		},
+		featured: false,
+	},
 	{
 		id: 1,
 		slug: "buddy-technology-api-consolidation",
